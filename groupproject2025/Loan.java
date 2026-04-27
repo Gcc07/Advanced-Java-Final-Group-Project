@@ -1,3 +1,11 @@
+/**
+ * Gabriel Cardenas, Evan Yango, Nayan Patel
+ * Course: ADV Java (CSC 251)
+ * Date: 04/27/2026
+ *
+ * This is an implementation of a loan class, which takes in loan amount, interest rate, and time in order to calculate the monthly cost of a loan.
+ */
+
 package groupproject2025;
 // LiveExample 10.2
 public class Loan {

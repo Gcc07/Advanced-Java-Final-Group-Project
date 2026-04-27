@@ -1,3 +1,12 @@
+/**
+ * Gabriel Cardenas, Evan Yango, Nayan Patel
+ * Course: ADV Java (CSC 251)
+ * Date: 04/27/2026
+ *
+ * This is an implementation of a loan calculator, which takes in loan amount, interest rate, time, and any extra
+ * payment in order to calculate the monthly cost of a loan with no extra payment, first month only, and every month.
+ */
+
 package groupproject2025;
 // LiveExample 10.1
 import java.util.Scanner;
@@ -56,10 +65,21 @@ public class LoanClassCalculator {
 
 	  while (myLoanAmount >= myMonthlyPayment) {
 		  // to do A1 same as A2
+		  interest = myLoanAmount * myMonthlyInterestRate;
+		  principal = myMonthlyPayment - interest;
+		  myLoanAmount = myLoanAmount - principal;
+		  if (month == 0) myLoanAmount -= extraPay;
+		  totalInterest += interest;
+		  month++;
 		  
 	  }
 	  if (myLoanAmount < myMonthlyPayment) {
 		  // to do B1 same as B2
+		  interest = myLoanAmount * myMonthlyInterestRate;
+		  principal = myMonthlyPayment - interest;
+		  myLoanAmount = myLoanAmount - principal;
+		  totalInterest += interest;
+		  month++;
 	  }
 	  double interestSaved = l.getTotalInterest() - totalInterest;
 	  /*
@@ -89,7 +109,12 @@ public class LoanClassCalculator {
 		  // caculate the new myLoanAmount after minus this month's principal, then minus extra payment
 		  // add the interest paid this month to totalInterest
 		  // increment the month count
-
+		  interest = myLoanAmount * myMonthlyInterestRate;
+		  principal = myMonthlyPayment - interest;
+		  myLoanAmount = myLoanAmount - principal - extraPay;
+		  totalInterest += interest;
+		  month++;
+		  
 	  }
 	  while (myLoanAmount >= myMonthlyPayment) {
 		  // to do B2 same as B1
@@ -98,12 +123,20 @@ public class LoanClassCalculator {
 		  // caculate the new myLoanAmount after minus this month's principal
 		  // add the interest paid this month to totalInterest
 		  // increment the month count
+		  interest = myLoanAmount * myMonthlyInterestRate;
+		  principal = myMonthlyPayment - interest;
+		  myLoanAmount = myLoanAmount - principal;
+		  totalInterest += interest;
+		  month++;
 	  }
 	  if (myLoanAmount < myMonthlyPayment) {
 		  // to do
 		  // caculate the new month's interest based on myLoanAmount and myMonthlyInterestRate
 		  // add the interest paid this month to totalInterest
 		  // increment the month count
+		  interest = myLoanAmount * myMonthlyInterestRate;
+		  totalInterest += interest;
+		  month++;
 	  }
 	  double interestSaved = l.getTotalInterest() - totalInterest;
 	  System.out.printf("Total interest $%.2f%nTotal interest saved $%.2f%nTotal months %d %n",
